@@ -1,0 +1,13 @@
+# Development overrides
+services:
+  gourmetb2b-frontend:
+    ports:
+      - "8080:80"
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=development
+      - VITE_APP_ENV=development
+    volumes:
+      # Mount for development hot reload (if needed)
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro

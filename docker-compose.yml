@@ -1,0 +1,20 @@
+services:
+  gourmetb2b-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gourmetb2b-frontend
+    ports:
+      - "8084:80"
+    environment:
+      - NODE_ENV=production
+      - API_BASE_URL=${API_BASE_URL}
+      - API_HOST=${API_HOST}
+      - FRONTEND_DOMAIN=${FRONTEND_DOMAIN}
+      - REAL_DOMAIN=${REAL_DOMAIN}
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gourmetb2b-frontend.rule=Host(`${FRONTEND_DOMAIN}`) || Host(`${REAL_DOMAIN}`)"
+      - "traefik.http.routers.gourmetb2b-frontend.tls=true"
+      - "traefik.http.services.gourmetb2b-frontend.loadbalancer.server.port=80"

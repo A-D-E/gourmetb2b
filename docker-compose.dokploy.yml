@@ -1,0 +1,28 @@
+# Dokploy-specific compose file - no port binding, let Dokploy handle it
+services:
+  gourmetb2b-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gourmetb2b-frontend
+    environment:
+      - NODE_ENV=production
+      - VITE_APP_ENV=production
+      - API_BASE_URL=${API_BASE_URL}
+      - API_HOST=${API_HOST}
+      - FRONTEND_DOMAIN=${FRONTEND_DOMAIN}
+      - REAL_DOMAIN=${REAL_DOMAIN}
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - gourmetb2b-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gourmetb2b-frontend.rule=Host(`${FRONTEND_DOMAIN}`) || Host(`${REAL_DOMAIN}`)"
+      - "traefik.http.routers.gourmetb2b-frontend.tls=true"
+      - "traefik.http.services.gourmetb2b-frontend.loadbalancer.server.port=80"
+
+networks:
+  gourmetb2b-network:
+    driver: bridge

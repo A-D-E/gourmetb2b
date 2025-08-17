@@ -1,0 +1,36 @@
+services:
+  gourmetb2b-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NODE_ENV=production
+    image: gourmetb2b-frontend:latest
+    container_name: gourmetb2b-frontend-prod
+    ports:
+      - "8084:80"
+    environment:
+      - NODE_ENV=production
+      - VITE_APP_ENV=production
+      - API_BASE_URL=${API_BASE_URL}
+      - API_HOST=${API_HOST}
+      - FRONTEND_DOMAIN=${FRONTEND_DOMAIN}
+      - REAL_DOMAIN=${REAL_DOMAIN}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+        - gourmetb2b-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  gourmetb2b-network:
+    driver: bridge
