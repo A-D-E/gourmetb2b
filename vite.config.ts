@@ -7,7 +7,7 @@ import commonjs from "vite-plugin-commonjs";
 // Alternative config for CORS issues during development
 export default defineConfig(({ mode }) => ({
   server: {
-    host: "::",
+    host: "localhost",
     port: 8080,
     proxy: {
       '/api': {
